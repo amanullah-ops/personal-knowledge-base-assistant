@@ -1,0 +1,23 @@
+# Project Specification: Personal Knowledge Base Assistant
+
+## 1. Project Name
+Personal Knowledge Base Assistant
+
+## 2. Problem Statement
+Finding specific information within large documents or across multiple files can be time-consuming and inefficient. Traditional keyword-based searches may fail to identify relevant information when different terminology is used. This project aims to simplify information retrieval through natural-language queries and AI-powered semantic search.
+
+## 3. Intended Users
+- Students
+- Researchers
+- Teachers and educators
+- Professionals working with large document collections
+
+## 4. Expected Application Behaviour
+- Accept multiple PDF and TXT documents from users.
+- Extract and process textual content from uploaded documents.
+- Organise document content into smaller, searchable sections.
+- Allow users to ask questions using natural language.
+- Retrieve relevant sections from the uploaded documents.
+- Generate contextual answers using an LLM.
+- Provide references to the source documents and relevant sections.
+- Indicate when the uploaded documents do not contain sufficient information to answer a question.
