@@ -23,18 +23,6 @@ def chunk_text(text, chunk_size, overlap):
 
     return chunks
 
-'''text = """
-Artificial intelligence is transforming modern industries.
-Machine learning is a subset of artificial intelligence.
-
-Deep learning uses neural networks with multiple layers.
-These networks can learn complex patterns from data.
-"""
-
-chunks = chunk_text(text, chunk_size=2, overlap=1)
-
-for i, chunk in enumerate(chunks):
-    print(f"Chunk {i+1}: {chunk}") '''
 
 from nltk.tokenize import sent_tokenize
 
@@ -56,8 +44,23 @@ def chunk_text_by_sentence(text, chunk_size, overlap):
         sentence_word_count = len(sentence.split())
         if current_word_count + sentence_word_count > chunk_size:
             chunks.append(" ".join(current_chunk))
-            current_chunk = []
-            current_word_count = 0
+
+            overlap_sentences = []
+            overlap_word_count = 0
+
+            if overlap > 0:
+                for overlap_sentence in reversed(current_chunk):
+                    sentence_words = len(overlap_sentence.split())
+
+                    overlap_sentences.insert(0, overlap_sentence)
+                    overlap_word_count += sentence_words
+
+                    if overlap_word_count >= overlap:
+                        break
+
+            current_chunk = overlap_sentences
+            current_word_count = overlap_word_count
+
         current_chunk.append(sentence)
         current_word_count += sentence_word_count
 
@@ -71,11 +74,13 @@ Artificial intelligence is transforming modern industries.
 Machine learning enables systems to learn patterns from data.
 Deep learning uses neural networks with multiple layers.
 These networks can learn complex patterns from data.
+Natural language processing helps computers understand human language.
 """
 
-chunks = chunk_text_by_sentence(text, chunk_size=15, overlap=0)
+chunks = chunk_text_by_sentence(text, chunk_size=15, overlap=5)
 
-for i, chunk in enumerate(chunks, start=1):
-    print(f"Chunk {i}: {chunk}")
-    print(f"Word count: {len(chunk.split())}")
+for i, chunk in enumerate(chunks, 1):
+    print(f"Chunk {i}:")
+    print(chunk)
+    print("Word count:", len(chunk.split()))
     print("-" * 40)
